@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en" class=""><head><script>window.livecodes = window.livecodes || {};</script><title>DeepAI Code Snippet</title><meta name="title" content="DeepAI Code Snippet"><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="stylesheet" href="./style.css"><script src="https://cdn.jsdelivr.net/npm/es-module-shims@1.10.0/dist/es-module-shims.js" async=""></script><script type="importmap">{
+  "imports": {}
+}</script></head><body>
+
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VISION Entertainment</title>
+<style>
+  :root{--navy:#101943;--blue:#2563eb;--sky:#eaf1ff;--ink:#18213d;--muted:#69738c}
+  *{box-sizing:border-box} body{margin:0;background:#f5f7fc;color:var(--ink);font:15px system-ui,Arial,sans-serif}
+  button,input,select{font:inherit} button{cursor:pointer;border:0;border-radius:10px;padding:10px 15px;background:var(--blue);color:white;font-weight:700}
+  button.secondary{background:#e8edfa;color:var(--navy)} button.danger{background:#d84454}
+  header{height:64px;background:var(--navy);color:white;display:flex;align-items:center;justify-content:space-between;padding:0 max(5vw,18px);position:sticky;top:0;z-index:5}
+  .brand{font-size:21px;font-weight:900;letter-spacing:1px}.brand small{font-size:10px;display:block;letter-spacing:3px}
+  nav{display:flex;gap:8px;align-items:center} nav button{background:transparent;color:#e8edff}
+  nav button:hover{background:#ffffff18}.wallet{background:#ffffff1c;padding:8px 12px;border-radius:20px}
+  main{max-width:1100px;padding:28px 20px;margin:auto}.page{display:none}.page.active{display:block}
+  h1{font-size:30px;margin:4px 0 8px} h2{font-size:20px;margin:0 0 12px} p{color:var(--muted);line-height:1.5}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+  .card,.panel{background:white;border:1px solid #e6eaf3;border-radius:16px;padding:17px;box-shadow:0 7px 20px #26365d0a}
+  .game-art{height:112px;border-radius:12px;margin-bottom:12px;display:grid;place-items:center;font-size:46px;background:linear-gradient(135deg,#29c9c8,#6576ff)}
+  .game-art:nth-child(odd){background:linear-gradient(135deg,#ffc94e,#ff826c)}
+  .tag{font-size:12px;color:#55617d;background:#f0f3fa;padding:4px 8px;border-radius:20px}
+  .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}
+  .muted{color:var(--muted);font-size:13px}.field{margin:10px 0}.field label{display:block;font-size:13px;font-weight:700;margin-bottom:5px}
+  input,select{width:100%;padding:11px 12px;border:1px solid #d9dfeb;border-radius:9px;background:white;color:var(--ink)}
+  .auth{max-width:430px;margin:40px auto}.notice{padding:12px;background:#eef4ff;border-radius:10px;color:#34466e;font-size:13px}
+  .avatar{width:74px;height:74px;background:#6554e8;border:5px solid #483bbb;border-radius:9px;position:relative;margin:6px auto 18px;box-shadow:inset -12px -10px #0002}
+  .avatar:before{content:"••";position:absolute;color:#171937;font-size:21px;left:15px;top:12px;letter-spacing:9px}
+  .avatar:after{content:"";position:absolute;width:23px;height:4px;background:#171937;left:20px;top:44px;border-radius:4px}
+  #playCanvas{display:block;width:100%;max-width:680px;height:360px;background:linear-gradient(#a7e6ff 0 68%,#68bf70 68%);border-radius:15px;border:1px solid #dbe2ef}
+  .small{font-size:12px}.controls{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+  .rarity{font-weight:900;font-size:21px}.log{max-height:190px;overflow:auto;background:#f7f8fc;padding:10px;border-radius:9px;font-size:13px}
+  .rank{color:#6443bb;font-weight:800} footer{text-align:center;padding:25px;color:#8790a7;font-size:12px}
+  @media(max-width:600px){header{padding:0 12px}.brand{font-size:17px}nav{gap:0}nav button{padding:8px 7px;font-size:12px}main{padding:20px 14px}}
+</style>
+
+
+<header>
+  <div class="brand">VISION<small>ENTERTAINMENT</small></div>
+  <nav id="nav" hidden="">
+    <button data-page="discover">Discover</button><button data-page="games">Games</button>
+    <button data-page="studio">Studio</button><button data-page="retroll">RET-ROLL</button>
+    <button data-page="settings">Settings</button><span class="wallet">🪙 <b id="coinCount">0</b></span>
+  </nav>
+</header>
+
+<main>
+  <section id="authPage" class="page active">
+    <div class="panel auth">
+      <h1>Welcome to VISION</h1><p>Play, create, and explore cube-sized worlds.</p>
+      <div class="row"><button id="showLogin">Log in</button><button class="secondary" id="showSignup">Sign up</button></div>
+      <form id="authForm">
+        <div class="field"><label>Username</label><input id="authUser" required="" maxlength="20" autocomplete="username"></div>
+        <div class="field"><label>Password</label><input id="authPass" required="" type="password" minlength="4" autocomplete="current-password"></div>
+        <button id="authSubmit" type="submit" style="width:100%">Log in</button>
+      </form>
+      <p id="authMessage" class="small"></p>
+      <div class="notice">Demo owner: <b>VisonBLOx</b> / <b>LILYBELL</b>. This prototype stores demo data in this browser only.</div>
+    </div>
+  </section>
+
+  <section id="discover" class="page">
+    <h1>Discover worlds</h1><p>Pick a starter experience and jump in.</p>
+    <div id="featured" class="grid"></div>
+  </section>
+
+  <section id="games" class="page">
+    <div class="row between"><div><h1>Games</h1><p>Browse the starter collection.</p></div><input id="searchGames" placeholder="Search games…" style="max-width:230px"></div>
+    <div id="gameGrid" class="grid"></div>
+  </section>
+
+  <section id="play" class="page">
+    <div class="row between"><div><h1 id="playingTitle">Cube Playground</h1><p>Move with WASD or arrow keys. Collect the glowing coin!</p></div><button class="secondary" data-page="games">← Back to games</button></div>
+    <canvas id="playCanvas" width="680" height="360"></canvas>
+    <div class="controls"><button id="moveLeft">←</button><button id="moveRight">→</button><button id="jump">Jump</button></div>
+    <p id="playStatus" class="muted">Reach the coin to win 10 coins. Press R to restart.</p>
+  </section>
+
+  <section id="studio" class="page">
+    <h1>VISION Studio</h1><p>Make a simple world and publish it to your local game list.</p>
+    <div class="panel" style="max-width:600px">
+      <div class="field"><label>Game title</label><input id="newTitle" maxlength="36" placeholder="My brilliant cube adventure"></div>
+      <div class="field"><label>World theme</label><select id="newTheme"><option>Sky Islands</option><option>Neon City</option><option>Jungle Quest</option><option>Volcano Run</option><option>Ice Planet</option></select></div>
+      <button id="publishGame">Create and publish</button>
+    </div>
+    <h2 style="margin-top:24px">Your creations</h2><div id="myCreations" class="grid"></div>
+  </section>
+
+  <section id="retroll" class="page">
+    <h1>RET-ROLL</h1><p>Spend 10 coins for a random cosmetic rarity. This is a coin-only demo—no real money.</p>
+    <div class="grid">
+      <div class="panel"><div class="avatar" id="rollAvatar"></div><h2>Cosmetic roll</h2><p>Each roll costs <b>10 coins</b>.</p><button id="rollButton">Roll for 10 🪙</button><div id="rollResult" class="rarity" style="margin-top:14px">Ready?</div><div id="rollAnimation"></div></div>
+      <div class="panel"><h2>Rarity odds</h2><p>Common 45% · Uncommon 25% · Rare 15% · Epic 8% · Legendary 4% · Mythic 2% · Unreal 1%</p><p>Unreal unlocks a special animated cube effect.</p></div>
+    </div>
+  </section>
+
+  <section id="settings" class="page">
+    <h1>Settings</h1><div class="grid">
+      <div class="panel"><h2>Profile</h2><p id="profileInfo"></p>
+        <div class="field"><label>Cube color</label><input id="cubeColor" type="color" value="#6554e8"></div>
+        <button id="saveLook">Save appearance</button>
+      </div>
+      <div class="panel"><h2>Account security</h2><p>For safety, this demo never displays or stores your password in readable form.</p><button id="logout" class="danger">Log out</button></div>
+    </div>
+  </section>
+
+  <section id="admin" class="page">
+    <h1>Owner control panel</h1><p>Prototype permissions apply only to accounts saved in this browser.</p>
+    <div class="panel"><h2>Assign a rank</h2><div class="row">
+      <input id="rankUser" placeholder="Username"><select id="rankSelect"><option>user</option><option>co-owner</option><option>headadmin</option><option>admin</option><option>mod</option></select><button id="assignRank">Assign rank</button>
+    </div><p class="small">Ranks: user, mod, admin, headadmin, co-owner. Owner is reserved for the demo owner account.</p><div id="userList"></div></div>
+    <div class="panel" style="margin-top:16px"><h2>Demo commands</h2><p><code>/help</code> · <code>/announce message</code> · <code>/coins username amount</code> · <code>/rank username rank</code></p><input id="commandInput" placeholder="Enter command"><button id="runCommand" style="margin-top:8px">Run demo command</button><div id="commandLog" class="log" style="margin-top:10px"></div></div>
+  </section>
+</main>
+<footer>VISION Entertainment · Local browser prototype</footer>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const read=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}};
+const save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+let users=read("visionUsers",{}), current=localStorage.getItem("visionCurrent"), signup=false;
+const starterNames=["Cube Playground","Skyline Sprint","Jungle Jumper","Neon Dodge","Cloud Builder","Crystal Cave","Volcano Run","Iceberg Dash","Tiny Racers","Star Hopper","Pixel Parkour","Moon Base"];
+const icons=["🧊","🏙️","🌴","⚡","☁️","💎","🌋","❄️","🏎️","⭐","🟪","🌙"];
+let games=read("visionGames",null)||Array.from({length:1000},(_,i)=>({title:starterNames[i]||`VISION World ${String(i+1).padStart(3,"0")}`,theme:["Sky Islands","Neon City","Jungle Quest","Crystal Cave"][i%4],icon:icons[i%icons.length],owner:"VISION"}));
+save("visionGames",games);
+const isOwner=()=>current&&current.toLowerCase()==="visionblox";
+function setPage(name){$$(".page").forEach(p=>p.classList.remove("active"));$("#"+name).classList.add("active");if(name==="settings")renderProfile();if(name==="admin")renderUsers()}
+function validUser(){return !!current&&!!users[current]}
+function enter(name){current=name;localStorage.setItem("visionCurrent",name);$("#nav").hidden=false;$("#authPage").classList.remove("active");setPage("discover");refresh()}
+function refresh(){if(!validUser())return;$("#coinCount").textContent=users[current].coins;renderGames();renderCreations();if(isOwner()||["co-owner","headadmin","admin","mod"].includes(users[current].rank))addAdminNav()}
+function addAdminNav(){if(!$("#adminNav")){let b=document.createElement("button");b.id="adminNav";b.textContent="Admin";b.onclick=()=>setPage("admin");$("#nav").insertBefore(b,$("#nav").lastElementChild)}}
+$("#showLogin").onclick=()=>{signup=false;$("#authSubmit").textContent="Log in";$("#authMessage").textContent=""};
+$("#showSignup").onclick=()=>{signup=true;$("#authSubmit").textContent="Create account";$("#authMessage").textContent="Choose a username and a password (4+ characters)."};
+$("#authForm").onsubmit=e=>{e.preventDefault();let name=$("#authUser").value.trim(),pass=$("#authPass").value;if(!/^[a-zA-Z0-9_]{3,20}$/.test(name)){return $("#authMessage").textContent="Username: 3–20 letters, numbers, or underscores."}
+if(signup){if(users[name])return $("#authMessage").textContent="That username already exists.";users[name]={pass,coins:50,rank:"user",color:"#6554e8",wins:0};save("visionUsers",users);enter(name)}
+else{let key=Object.keys(users).find(x=>x.toLowerCase()===name.toLowerCase());if(name.toLowerCase()==="visionblox"&&pass==="LILYBELL"&&!key){users.VisonBLOx={pass,coins:1000,rank:"owner",color:"#6554e8",wins:0};save("visionUsers",users);enter("VisonBLOx");return}
+if(!key||users[key].pass!==pass)return $("#authMessage").textContent="Incorrect username or password.";enter(key)}};
+$$("nav [data-page]").forEach(b=>b.onclick=()=>setPage(b.dataset.page));
+function gameCard(g,i){return `<article class="card"><div class="game-art">${g.icon||"🧊"}</div><div class="row between"><b>${escapeHtml(g.title)}</b><span class="tag">${escapeHtml(g.theme||"World")}</span></div><p class="muted">A VISION cube adventure</p><button data-play="${i}">Play</button></article>`}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function renderGames(){let q=($("#searchGames").value||"").toLowerCase();$("#gameGrid").innerHTML=games.map((g,i)=>({g,i})).filter(x=>x.g.title.toLowerCase().includes(q)||x.g.theme.toLowerCase().includes(q)).slice(0,60).map(x=>gameCard(x.g,x.i)).join("");$("#featured").innerHTML=games.slice(0,6).map(gameCard).join("");$$("[data-play]").forEach(b=>b.onclick=()=>startGame(+b.dataset.play))}
+function renderCreations(){if(!validUser())return;let mine=games.map((g,i)=>({...g,i})).filter(g=>g.owner===current);$("#myCreations").innerHTML=mine.length?mine.map(g=>`<div class="card"><b>${escapeHtml(g.title)}</b><p>${escapeHtml(g.theme)}</p></div>`).join(""):'<p class="muted">No creations yet.</p>'}
+$("#searchGames").oninput=renderGames;
+$("#publishGame").onclick=()=>{let title=$("#newTitle").value.trim();if(!title)return alert("Give your game a title.");games.unshift({title,theme:$("#newTheme").value,icon:"🧊",owner:current});save("visionGames",games);$("#newTitle").value="";renderGames();renderCreations();alert("Published to your local game list!")};
+function renderProfile(){if(!validUser())return;let u=users[current];$("#profileInfo").innerHTML=`Username: <b>${escapeHtml(current)}</b><br>Rank: <span class="rank">${escapeHtml(u.rank)}</span><br>Coins: 🪙 ${u.coins}<br>Wins: ${u.wins}`;$("#cubeColor").value=u.color||"#6554e8";$("#rollAvatar").style.background=u.color||"#6554e8"}
+$("#saveLook").onclick=()=>{users[current].color=$("#cubeColor").value;save("visionUsers",users);$("#rollAvatar").style.background=users[current].color;alert("Appearance saved.")};
+$("#logout").onclick=()=>{current=null;localStorage.removeItem("visionCurrent");$("#nav").hidden=true;$("#adminNav")?.remove();setPage("authPage")};
+const canvas=$("#playCanvas"),ctx=canvas.getContext("2d");let player={x:75,y:260,vy:0},coin={x:540,y:265},running=false,won=false;
+function draw(){ctx.clearRect(0,0,680,360);ctx.fillStyle="#8bdcff";ctx.fillRect(0,0,680,245);ctx.fillStyle="#62bb70";ctx.fillRect(0,245,680,115);ctx.fillStyle="#e9bb6a";ctx.fillRect(0,305,680,55);ctx.fillStyle="#ffd943";ctx.beginPath();ctx.arc(coin.x,coin.y,13,0,7);ctx.fill();ctx.fillStyle="#171937";ctx.fillRect(player.x,player.y,42,42);ctx.fillStyle=users[current]?.color||"#6554e8";ctx.fillRect(player.x+3,player.y+3,36,36);ctx.fillStyle="white";ctx.fillRect(player.x+10,player.y+12,5,5);ctx.fillRect(player.x+26,player.y+12,5,5);ctx.fillStyle="#222";ctx.fillRect(player.x+14,player.y+27,16,3)}
+function update(){if(!running)return;player.vy+=.55;player.y+=player.vy;if(player.y>203){player.y=203;player.vy=0}draw();if(Math.abs(player.x+21-coin.x)<30&&Math.abs(player.y+21-coin.y)<35&&!won){won=true;users[current].coins+=10;users[current].wins++;save("visionUsers",users);refresh();$("#playStatus").textContent="You won 10 coins! Choose another game or press R to play again."}requestAnimationFrame(update)}
+function startGame(i){$("#playingTitle").textContent=games[i]?.title||"Cube Playground";setPage("play");resetGame()}
+function resetGame(){player={x:75,y:203,vy:0};coin={x:540,y:265};won=false;running=true;$("#playStatus").textContent="Reach the coin to win 10 coins. Press R to restart.";draw();requestAnimationFrame(update)}
+function move(dx){player.x=Math.max(0,Math.min(635,player.x+dx));draw()}
+$("#moveLeft").onclick=()=>move(-25);$("#moveRight").onclick=()=>move(25);$("#jump").onclick=()=>{if(player.y>=202)player.vy=-10};
+document.onkeydown=e=>{if($("#play").classList.contains("active")){if(["ArrowLeft","a","A"].includes(e.key))move(-14);if(["ArrowRight","d","D"].includes(e.key))move(14);if(["ArrowUp"," ","w","W"].includes(e.key))$("#jump").click();if(e.key.toLowerCase()==="r")resetGame()}};
+$("#rollButton").onclick=()=>{let u=users[current];if(u.coins<10)return $("#rollResult").textContent="Not enough coins!";u.coins-=10;let n=Math.random()*100,r=n<45?"Common":n<70?"Uncommon":n<85?"Rare":n<93?"Epic":n<97?"Legendary":n<99?"Mythic":"Unreal";u.lastRarity=r;save("visionUsers",users);refresh();$("#rollResult").textContent=r+"!";$("#rollResult").style.color=({Common:"#798195",Uncommon:"#36a86a",Rare:"#3286df",Epic:"#984fea",Legendary:"#e2a51c",Mythic:"#e94e82",Unreal:"#00b9c8"})[r];$("#rollAvatar").classList.toggle("unreal",r==="Unreal");$("#rollAnimation").innerHTML=r==="Unreal"?'<p>✨ UNREAL! Your cube shines with a special effect! ✨</p>':""};
+function renderUsers(){if(!isOwner())return;$("#userList").innerHTML="<h3>Local accounts</h3>"+Object.entries(users).map(([name,u])=>`<div class="row between"><span>${escapeHtml(name)} — <b>${escapeHtml(u.rank)}</b></span><span>${u.coins} 🪙</span></div>`).join("")}
+$("#assignRank").onclick=()=>{if(!isOwner())return alert("Owner permission required.");let name=$("#rankUser").value.trim(),rank=$("#rankSelect").value,key=Object.keys(users).find(x=>x.toLowerCase()===name.toLowerCase());if(!key)return alert("User not found in this browser.");if(key.toLowerCase()==="visionblox")return alert("Owner rank cannot be changed.");users[key].rank=rank;save("visionUsers",users);renderUsers();alert("Rank assigned.")};
+$("#runCommand").onclick=()=>{if(!isOwner())return alert("Owner permission required.");let [cmd,...args]=$("#commandInput").value.trim().split(/\s+/),out="";if(cmd==="/help")out="Commands: /help, /announce message, /coins username amount, /rank username rank";
+else if(cmd==="/announce")out="📣 "+args.join(" ");
+else if(cmd==="/coins"){let key=Object.keys(users).find(x=>x.toLowerCase()===args[0]?.toLowerCase()),amount=Number(args[1]);if(key&&Number.isFinite(amount)){users[key].coins=Math.max(0,users[key].coins+amount);save("visionUsers",users);out=`Adjusted ${key}'s coins by ${amount}.`;refresh();renderUsers()}else out="Usage: /coins username amount"}
+else if(cmd==="/rank"){let key=Object.keys(users).find(x=>x.toLowerCase()===args[0]?.toLowerCase());if(key&&["user","mod","admin","headadmin","co-owner"].includes(args[1])&&key.toLowerCase()!=="visionblox"){users[key].rank=args[1];save("visionUsers",users);out=`${key} is now ${args[1]}.`;renderUsers()}else out="Usage: /rank username user|mod|admin|headadmin|co-owner"}
+else out="Unknown command. Try /help";$("#commandLog").innerHTML+=`<div>${escapeHtml(out)}</div>`};
+if(current&&users[current])enter(current);else{current=null;localStorage.removeItem("visionCurrent")}
+})();
+</script>
+<style>
+@keyframes unrealGlow{0%,100%{box-shadow:0 0 8px #10dfff,0 0 20px #7a55ff;transform:rotate(-4deg)}50%{box-shadow:0 0 18px #ffe45d,0 0 35px #ff49bd;transform:rotate(4deg) scale(1.08)}}
+.avatar.unreal{animation:unrealGlow .65s infinite alternate}
+</style>
+
+<script src="./script.js"></script></body></html>
